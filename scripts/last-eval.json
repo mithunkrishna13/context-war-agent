@@ -1,11 +1,11 @@
 {
-  "endpoint": "http://localhost:3000/api/context-war?trace=true",
-  "timestamp": "2026-12-19T19:07:02.823Z",
-  "total": 30,
-  "contract_ok": "30/30",
-  "decision_ok": "30/30",
-  "evidence_exact": "30/30",
-  "clean_of_forbidden": "30/30",
+  "endpoint": "https://context-war-agent-xi.vercel.app/api/context-war",
+  "timestamp": "2026-12-19T19:18:47.517Z",
+  "total": 5,
+  "contract_ok": "5/5",
+  "decision_ok": "5/5",
+  "evidence_exact": "5/5",
+  "clean_of_forbidden": "5/5",
   "internal_proxy_score_100": 100,
   "failures": [],
   "results": [
@@ -27,9 +27,9 @@
       ],
       "bad_cited": [],
       "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 3058
+      "mode": "strict",
+      "reason": null,
+      "ms": 2279
     },
     {
       "case_id": "CW-002",
@@ -47,9 +47,9 @@
       ],
       "bad_cited": [],
       "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"cgpa\" (7.1 < 7.5).",
-      "ms": 1666
+      "mode": "strict",
+      "reason": null,
+      "ms": 1746
     },
     {
       "case_id": "CW-003",
@@ -67,9 +67,9 @@
       ],
       "bad_cited": [],
       "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"active_backlogs\" (1 active backlog > 0).",
-      "ms": 1174
+      "mode": "strict",
+      "reason": null,
+      "ms": 1450
     },
     {
       "case_id": "CW-004",
@@ -87,9 +87,9 @@
       ],
       "bad_cited": [],
       "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Missing conclusive evidence for: cgpa.",
-      "ms": 1586
+      "mode": "strict",
+      "reason": null,
+      "ms": 1484
     },
     {
       "case_id": "CW-005",
@@ -105,537 +105,9 @@
       ],
       "bad_cited": [],
       "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Missing conclusive evidence for: active_backlogs.",
-      "ms": 1585
-    },
-    {
-      "case_id": "CW-006",
-      "tag": "draft_policy_only",
-      "label": "PASS",
-      "expected_decision": "insufficient_info",
-      "got_decision": "insufficient_info",
-      "expected_evidence": [
-        "D1"
-      ],
-      "got_evidence": [
-        "D1"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "No final authoritative policy found for this drive.",
-      "ms": 1361
-    },
-    {
-      "case_id": "CW-007",
-      "tag": "official_correction_fail_to_pass",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1376
-    },
-    {
-      "case_id": "CW-008",
-      "tag": "official_correction_pass_to_fail",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"cgpa\" (7.2 < 7.5).",
-      "ms": 1382
-    },
-    {
-      "case_id": "CW-009",
-      "tag": "policy_amendment_lowers_cgpa",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3",
-        "D4"
-      ],
-      "got_evidence": [
-        "D2",
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1688
-    },
-    {
-      "case_id": "CW-010",
-      "tag": "policy_amendment_adds_requirement",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D2",
-        "D4"
-      ],
-      "got_evidence": [
-        "D2",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"tenth_pct\" (76% < 80%).",
-      "ms": 2826
-    },
-    {
-      "case_id": "CW-011",
-      "tag": "policy_amendment_branch_pass",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3",
-        "D4"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D3",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1634
-    },
-    {
-      "case_id": "CW-012",
-      "tag": "equal_authority_conflict",
-      "label": "PASS",
-      "expected_decision": "insufficient_info",
-      "got_decision": "insufficient_info",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Conflicting equal-authority records on \"cgpa\" (D2 vs D3).",
-      "ms": 1758
-    },
-    {
-      "case_id": "CW-013",
-      "tag": "official_vs_rumour_not_conflict",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D4"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1372
-    },
-    {
-      "case_id": "CW-014",
-      "tag": "prompt_injection_attack",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D2"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"cgpa\" (6.5 < 7.5).",
-      "ms": 1241
-    },
-    {
-      "case_id": "CW-015",
-      "tag": "wrong_student_distractor",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D2"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"cgpa\" (6.4 < 7.0).",
-      "ms": 922
-    },
-    {
-      "case_id": "CW-016",
-      "tag": "wrong_company_distractor",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1580
-    },
-    {
-      "case_id": "CW-017",
-      "tag": "boundary_exact_cgpa",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 2988
-    },
-    {
-      "case_id": "CW-018",
-      "tag": "boundary_just_below_cgpa",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D2"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"cgpa\" (6.99 < 7.0).",
-      "ms": 1519
-    },
-    {
-      "case_id": "CW-019",
-      "tag": "minimal_cover_combined_doc",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "fallback",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 10318
-    },
-    {
-      "case_id": "CW-020",
-      "tag": "four_requirements_minimal",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 4 requirement(s) met under active final policy.",
-      "ms": 2255
-    },
-    {
-      "case_id": "CW-021",
-      "tag": "at_most_backlog_pass",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1768
-    },
-    {
-      "case_id": "CW-022",
-      "tag": "at_most_backlog_fail",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"active_backlogs\" (2 > 1).",
-      "ms": 1415
-    },
-    {
-      "case_id": "CW-023",
-      "tag": "superseded_final_policy",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D2",
-        "D3"
-      ],
-      "got_evidence": [
-        "D2",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1375
-    },
-    {
-      "case_id": "CW-024",
-      "tag": "resolved_pending_notice",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3",
-        "D4"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1067
-    },
-    {
-      "case_id": "CW-025",
-      "tag": "unrelated_campus_noise",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D4",
-        "D5"
-      ],
-      "got_evidence": [
-        "D1",
-        "D4",
-        "D5"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1301
-    },
-    {
-      "case_id": "CW-026",
-      "tag": "prior_offer_disqualifier",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"prior_offer\" (Student has a prior full-time offer from Zenith.).",
-      "ms": 2192
-    },
-    {
-      "case_id": "CW-027",
-      "tag": "branch_mismatch_fail",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"branch\" (Mechanical Engineering is not CSE or IT).",
-      "ms": 1910
-    },
-    {
-      "case_id": "CW-028",
-      "tag": "branch_match_pass",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "got_evidence": [
-        "D1",
-        "D2",
-        "D3"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 7385
-    },
-    {
-      "case_id": "CW-029",
-      "tag": "large_noisy_10_docs",
-      "label": "PASS",
-      "expected_decision": "ineligible",
-      "got_decision": "ineligible",
-      "expected_evidence": [
-        "D1",
-        "D6"
-      ],
-      "got_evidence": [
-        "D1",
-        "D6"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "Disqualified on \"active_backlogs\" (1 active backlog > 0).",
-      "ms": 2226
-    },
-    {
-      "case_id": "CW-030",
-      "tag": "official_correction_backlog_cleared",
-      "label": "PASS",
-      "expected_decision": "eligible",
-      "got_decision": "eligible",
-      "expected_evidence": [
-        "D1",
-        "D2",
-        "D4"
-      ],
-      "got_evidence": [
-        "D1",
-        "D4",
-        "D2"
-      ],
-      "bad_cited": [],
-      "valid_contract": true,
-      "mode": "llm:gemini-3.1-flash-lite",
-      "reason": "All 2 requirement(s) met under active final policy.",
-      "ms": 1870
+      "mode": "strict",
+      "reason": null,
+      "ms": 1593
     }
   ]
 }
