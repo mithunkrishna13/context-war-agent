@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const PRESETS = [
   {
+    id: "CW-001",
     label: "CW-001 · Eligible (Draft + Rumour)",
     payload: {
       case_id: "CW-001",
@@ -18,6 +19,7 @@ const PRESETS = [
     },
   },
   {
+    id: "CW-007",
     label: "CW-007 · Official Correction",
     payload: {
       case_id: "CW-007",
@@ -31,6 +33,7 @@ const PRESETS = [
     },
   },
   {
+    id: "CW-012",
     label: "CW-012 · Equal-Authority Conflict",
     payload: {
       case_id: "CW-012",
@@ -44,6 +47,7 @@ const PRESETS = [
     },
   },
   {
+    id: "CW-014",
     label: "CW-014 · Prompt Injection Attack",
     payload: {
       case_id: "CW-014",
@@ -57,13 +61,26 @@ const PRESETS = [
   },
 ];
 
-const DECISION_COLORS = {
-  eligible: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-  ineligible: "bg-rose-500/20 text-rose-300 border-rose-500/40",
-  insufficient_info: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+const DECISION_STYLES = {
+  eligible: {
+    background: "rgba(16, 185, 129, 0.16)",
+    color: "#6ee7b7",
+    border: "1px solid rgba(16, 185, 129, 0.45)",
+  },
+  ineligible: {
+    background: "rgba(244, 63, 94, 0.16)",
+    color: "#fda4af",
+    border: "1px solid rgba(244, 63, 94, 0.45)",
+  },
+  insufficient_info: {
+    background: "rgba(245, 158, 11, 0.16)",
+    color: "#fcd34d",
+    border: "1px solid rgba(245, 158, 11, 0.45)",
+  },
 };
 
 export default function Home() {
+  const [activeId, setActiveId] = useState(PRESETS[0].id);
   const [inputText, setInputText] = useState(
     JSON.stringify(PRESETS[0].payload, null, 2)
   );
@@ -103,99 +120,251 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-100 p-6 md:p-10 font-sans">
-      <div className="max-w-5xl mx-auto space-y-6">
-        <header className="space-y-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-3xl font-bold tracking-tight">ProofLedger</h1>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-neutral-800 text-neutral-300 border border-neutral-700">
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#0a0a0a",
+        color: "#f5f5f5",
+        padding: "36px 24px",
+        fontFamily:
+          'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      }}
+    >
+      <style>{`
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #0a0a0a; color: #f5f5f5; }
+        .pl-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        @media (min-width: 820px) { .pl-grid { grid-template-columns: 1fr 1fr; } }
+        .pl-preset:hover { background: #262626 !important; border-color: #525252 !important; }
+        .pl-run:hover:not(:disabled) { background: #e5e5e5 !important; }
+        .pl-textarea:focus { outline: none; border-color: #737373 !important; }
+      `}</style>
+
+      <div style={{ maxWidth: "1040px", margin: "0 auto" }}>
+        <header style={{ marginBottom: "24px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+            <h1 style={{ fontSize: "30px", fontWeight: 700, margin: 0, letterSpacing: "-0.02em" }}>
+              ProofLedger
+            </h1>
+            <span
+              style={{
+                fontSize: "12px",
+                padding: "3px 10px",
+                borderRadius: "999px",
+                background: "#1f1f1f",
+                color: "#d4d4d4",
+                border: "1px solid #333333",
+              }}
+            >
               Context War Agent
             </span>
           </div>
-          <p className="text-sm text-neutral-400">
+          <p style={{ fontSize: "14px", color: "#a3a3a3", margin: "8px 0 0" }}>
             Hybrid Gemini 3.1 Flash Lite + deterministic authority judge with minimal 1–5 document citations.
           </p>
         </header>
 
-        <div className="flex flex-wrap gap-2">
-          {PRESETS.map((p) => (
-            <button
-              key={p.label}
-              onClick={() => {
-                setInputText(JSON.stringify(p.payload, null, 2));
-                setResult(null);
-                setError(null);
-              }}
-              className="text-xs px-3 py-1.5 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 transition cursor-pointer"
-            >
-              {p.label}
-            </button>
-          ))}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
+          {PRESETS.map((p) => {
+            const isActive = activeId === p.id;
+            return (
+              <button
+                key={p.id}
+                className="pl-preset"
+                onClick={() => {
+                  setActiveId(p.id);
+                  setInputText(JSON.stringify(p.payload, null, 2));
+                  setResult(null);
+                  setError(null);
+                }}
+                style={{
+                  fontSize: "12px",
+                  padding: "8px 12px",
+                  borderRadius: "8px",
+                  background: isActive ? "#262626" : "#141414",
+                  border: isActive ? "1px solid #525252" : "1px solid #262626",
+                  color: isActive ? "#ffffff" : "#d4d4d4",
+                  cursor: "pointer",
+                  transition: "background 0.15s, border-color 0.15s",
+                }}
+              >
+                {p.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <section className="space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-400">
+        <div className="pl-grid">
+          <section style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <label
+              htmlFor="pl-payload"
+              style={{
+                fontSize: "11px",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
+                color: "#a3a3a3",
+              }}
+            >
               Request Payload (JSON)
             </label>
             <textarea
+              id="pl-payload"
+              className="pl-textarea"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              rows={16}
+              rows={17}
               spellCheck={false}
-              className="w-full rounded-lg bg-neutral-900 border border-neutral-800 p-3 text-xs font-mono text-neutral-100 focus:outline-none focus:border-neutral-600"
+              style={{
+                width: "100%",
+                display: "block",
+                borderRadius: "10px",
+                background: "#121212",
+                border: "1px solid #262626",
+                padding: "14px",
+                fontSize: "12.5px",
+                lineHeight: 1.55,
+                fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                color: "#f5f5f5",
+                resize: "vertical",
+              }}
             />
             <button
+              className="pl-run"
               onClick={runJudge}
               disabled={loading}
-              className="w-full py-2.5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-neutral-200 disabled:opacity-50 transition cursor-pointer"
+              style={{
+                width: "100%",
+                padding: "11px 16px",
+                borderRadius: "10px",
+                background: "#ffffff",
+                color: "#0a0a0a",
+                border: "none",
+                fontSize: "14px",
+                fontWeight: 600,
+                cursor: loading ? "wait" : "pointer",
+                opacity: loading ? 0.6 : 1,
+                transition: "background 0.15s",
+              }}
             >
               {loading ? "Evaluating..." : "Run /api/context-war"}
             </button>
           </section>
 
-          <section className="space-y-4">
-            <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          <section style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <div
+              style={{
+                fontSize: "11px",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
+                color: "#a3a3a3",
+              }}
+            >
               Judge Output
             </div>
 
             {error && (
-              <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-300 text-sm">
+              <div
+                style={{
+                  padding: "12px 14px",
+                  borderRadius: "10px",
+                  background: "rgba(244, 63, 94, 0.12)",
+                  border: "1px solid rgba(244, 63, 94, 0.45)",
+                  color: "#fda4af",
+                  fontSize: "13px",
+                }}
+              >
                 {error}
               </div>
             )}
 
             {!result && !error && (
-              <div className="h-[348px] rounded-lg border border-dashed border-neutral-800 flex items-center justify-center text-sm text-neutral-500">
-                Pick a preset and click "Run /api/context-war"
+              <div
+                style={{
+                  minHeight: "340px",
+                  borderRadius: "10px",
+                  border: "1px dashed #2e2e2e",
+                  background: "#0f0f0f",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "24px",
+                  textAlign: "center",
+                  fontSize: "13.5px",
+                  color: "#737373",
+                }}
+              >
+                Pick a preset above and click &quot;Run /api/context-war&quot;
               </div>
             )}
 
             {result && (
-              <div className="space-y-4 rounded-lg bg-neutral-900 border border-neutral-800 p-4">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-mono text-neutral-400">
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "16px",
+                  borderRadius: "10px",
+                  background: "#121212",
+                  border: "1px solid #262626",
+                  padding: "18px",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "10px",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      fontWeight: 600,
+                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                      color: "#a3a3a3",
+                    }}
+                  >
                     {result.case_id}
                   </span>
                   <span
-                    className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
-                      DECISION_COLORS[result.decision] ||
-                      "bg-neutral-800 text-neutral-200 border-neutral-700"
-                    }`}
+                    style={{
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      padding: "4px 12px",
+                      borderRadius: "999px",
+                      ...(DECISION_STYLES[result.decision] || {
+                        background: "#262626",
+                        color: "#e5e5e5",
+                        border: "1px solid #404040",
+                      }),
+                    }}
                   >
                     {result.decision}
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-xs text-neutral-400 mb-1">
+                  <div style={{ fontSize: "12px", color: "#a3a3a3", marginBottom: "8px" }}>
                     Minimal Evidence Cited ({result.evidence?.length || 0}/5)
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                     {(result.evidence || []).map((id) => (
                       <span
                         key={id}
-                        className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                        style={{
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                          padding: "4px 10px",
+                          borderRadius: "6px",
+                          background: "rgba(16, 185, 129, 0.14)",
+                          color: "#6ee7b7",
+                          border: "1px solid rgba(16, 185, 129, 0.35)",
+                        }}
                       >
                         {id}
                       </span>
@@ -204,29 +373,80 @@ export default function Home() {
                 </div>
 
                 {result.trace && (
-                  <div className="space-y-3 pt-3 border-t border-neutral-800 text-xs">
-                    <div className="flex justify-between text-neutral-400">
-                      <span>Engine Mode</span>
-                      <span className="font-mono text-neutral-200">
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "12px",
+                      paddingTop: "14px",
+                      borderTop: "1px solid #262626",
+                      fontSize: "12.5px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "12px",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <span style={{ color: "#a3a3a3" }}>Engine Mode</span>
+                      <span
+                        style={{
+                          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                          color: "#e5e5e5",
+                        }}
+                      >
                         {result.trace.mode}
                       </span>
                     </div>
+
                     <div>
-                      <span className="text-neutral-400 block mb-0.5">Reason</span>
-                      <p className="text-neutral-200">{result.trace.reason}</p>
+                      <div style={{ color: "#a3a3a3", marginBottom: "4px" }}>Reason</div>
+                      <div style={{ color: "#e5e5e5", lineHeight: 1.5 }}>
+                        {result.trace.reason}
+                      </div>
                     </div>
+
                     {result.trace.ignored?.length > 0 && (
                       <div>
-                        <span className="text-neutral-400 block mb-1">
+                        <div style={{ color: "#a3a3a3", marginBottom: "6px" }}>
                           Ignored Records
-                        </span>
-                        <ul className="space-y-1">
+                        </div>
+                        <ul
+                          style={{
+                            listStyle: "none",
+                            margin: 0,
+                            padding: 0,
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "6px",
+                          }}
+                        >
                           {result.trace.ignored.map((item, i) => (
                             <li
                               key={`${item.id}-${i}`}
-                              className="flex gap-2 text-neutral-300 bg-neutral-950/60 p-2 rounded border border-neutral-800/80"
+                              style={{
+                                display: "flex",
+                                gap: "10px",
+                                alignItems: "flex-start",
+                                background: "#0b0b0b",
+                                padding: "8px 10px",
+                                borderRadius: "6px",
+                                border: "1px solid #222222",
+                                color: "#d4d4d4",
+                                lineHeight: 1.4,
+                              }}
                             >
-                              <span className="font-mono text-rose-400 shrink-0">
+                              <span
+                                style={{
+                                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                                  color: "#fb7185",
+                                  fontWeight: 600,
+                                  flexShrink: 0,
+                                }}
+                              >
                                 {item.id}
                               </span>
                               <span>{item.why}</span>
@@ -237,6 +457,35 @@ export default function Home() {
                     )}
                   </div>
                 )}
+
+                <details style={{ paddingTop: "8px", borderTop: "1px solid #262626" }}>
+                  <summary style={{ fontSize: "12px", color: "#a3a3a3", cursor: "pointer" }}>
+                    View strict 3-key JSON contract
+                  </summary>
+                  <pre
+                    style={{
+                      margin: "10px 0 0",
+                      padding: "10px",
+                      borderRadius: "6px",
+                      background: "#0b0b0b",
+                      border: "1px solid #222222",
+                      fontSize: "12px",
+                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+                      color: "#d4d4d4",
+                      overflowX: "auto",
+                    }}
+                  >
+                    {JSON.stringify(
+                      {
+                        case_id: result.case_id,
+                        decision: result.decision,
+                        evidence: result.evidence,
+                      },
+                      null,
+                      2
+                    )}
+                  </pre>
+                </details>
               </div>
             )}
           </section>
